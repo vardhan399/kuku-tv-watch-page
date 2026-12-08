@@ -4,7 +4,7 @@ A responsive frontend recreation of the Kuku TV watch page, built using React an
 
 ## Live Demo
 
-**[View Live Website](YOUR_DEPLOYED_URL)**
+**[View Live Website](https://kuku-tv-watch-page.vercel.app/)**
 
 ## Overview
 

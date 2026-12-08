@@ -1,0 +1,19 @@
+.tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); margin-top: 8px; }
+
+.tabs__tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 0;
+  margin-bottom: -1px;
+  background: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tabs__tab:hover { color: #fff; }
+.tabs__tab.is-active { color: #fff; border-bottom-color: var(--red); }
+
+.tabs__count { padding: 1px 7px; border-radius: 5px; background: var(--pill); font-size: 11px; }

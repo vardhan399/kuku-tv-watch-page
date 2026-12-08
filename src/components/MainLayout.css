@@ -1,0 +1,41 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(360px, 1fr); /* 2 : 1 like the reference */
+  height: calc(100vh - var(--navbar-h));
+  height: calc(100dvh - var(--navbar-h));
+}
+
+.layout__video {
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 16px 24px;
+}
+
+.layout__info {
+  min-width: 0;
+  padding: 12px 20px 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+/* wraps VideoPlayer + EpisodeNav; keeps the player 9:16 and fitted to the viewport */
+.stage {
+  --max-h: calc(100vh - var(--navbar-h) - 38px);
+  position: relative;
+  width: min(100%, calc(var(--max-h) * 9 / 16));
+  aspect-ratio: 9 / 16;
+}
+@supports (height: 100dvh) {
+  .stage { --max-h: calc(100dvh - var(--navbar-h) - 38px); }
+}
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .layout__video { padding: 14px 0; }
+  .layout__info { border-left: 0; border-top: 1px solid var(--border); overflow: visible; padding: 14px 16px 32px; }
+  .stage { --max-h: min(80vh, 760px); }
+}

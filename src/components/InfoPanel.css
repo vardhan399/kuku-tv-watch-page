@@ -1,0 +1,18 @@
+.info { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
+.info__crumbs { font-size: 15px; font-weight: 500; line-height: 1.25; }
+.info__crumbs a:hover { text-decoration: underline; }
+/* 22px max; scales down with the panel so it always stays on one line */
+.info__title {
+  font-size: clamp(18px, 5.2cqw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.info__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.info__tag { padding: 4px 11px; border-radius: 7px; background: var(--pill); font-weight: 600; font-size: 12px; line-height: 18px; }
+
+@media (max-width: 640px) {
+  .info__crumbs { font-size: 14px; }
+}

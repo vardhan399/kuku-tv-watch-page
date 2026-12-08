@@ -1,0 +1,12 @@
+.icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 2px;
+  background: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+.icon-btn:hover { opacity: 0.75; }

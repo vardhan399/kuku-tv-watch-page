@@ -1,0 +1,49 @@
+.ep-card {
+  position: relative;
+  background: #1f1f1f;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ep-card:hover:not(.is-locked):not(.is-active) { background: #2c2c2c; }
+.ep-card.is-locked { cursor: not-allowed; }
+.ep-card.is-active { background: #8b1c1c; }
+
+/* tile */
+.ep-card--tile { aspect-ratio: 11 / 10; display: grid; place-items: center; }
+.ep-card__num { font-size: 15px; font-weight: 700; }
+.ep-card__num.is-trailer { font-size: 11px; }
+
+/* detail */
+.ep-card--detail { padding: 8px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.ep-card--detail.is-active { background: #2c2c2c; box-shadow: inset 0 0 0 1px var(--red); }
+.ep-card__thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #111; display: block; }
+.ep-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ep-card--detail.is-locked .ep-card__thumb img { filter: brightness(0.5); }
+.ep-card__thumb .ep-card__bars { position: absolute; inset: 0; margin: auto; }
+.ep-card__badge {
+  position: absolute; left: 6px; bottom: 6px;
+  padding: 2px 7px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.7); font-size: 11px; font-weight: 700;
+}
+.ep-card__info { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 4px; }
+.ep-card__info strong { font-size: 13px; }
+.ep-card__info small { color: var(--muted); font-size: 11px; }
+
+/* lock badge */
+.ep-card__lock {
+  position: absolute; top: -4px; right: -4px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--red); display: grid; place-items: center;
+}
+.ep-card__lock svg { width: 9px; height: 9px; }
+
+/* now-playing bars */
+.ep-card__bars { display: flex; align-items: flex-end; gap: 3px; height: 20px; width: fit-content; }
+.ep-card__bars i { width: 3px; height: 100%; background: #ff5a54; border-radius: 2px; animation: ep-bar 0.9s ease-in-out infinite; transform-origin: bottom; }
+.ep-card__bars i:nth-child(2) { animation-delay: 0.2s; }
+.ep-card__bars i:nth-child(3) { animation-delay: 0.4s; }
+.ep-card__bars i:nth-child(4) { animation-delay: 0.6s; }
+@keyframes ep-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }

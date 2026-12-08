@@ -1,0 +1,18 @@
+.episodes { display: flex; flex-direction: column; gap: 18px; padding-top: 2px; }
+
+.episodes__range {
+  align-self: flex-start;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #8b1c1c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.episodes__grid { display: grid; gap: 8px 10px; padding-top: 2px; }
+.episodes__grid--tile { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.episodes__grid--detail { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+
+@media (max-width: 420px) {
+  .episodes__grid--tile { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
